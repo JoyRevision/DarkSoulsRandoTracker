@@ -50,6 +50,9 @@ namespace DSItemTracker
                     if (!Display[i].Collected)
                         Display[i].SetFound(itemIDs.Contains(i));
                 }
+                
+                // Handle case where lordvessel has been placed and no longer in inventory
+                if (Hook.IsWarpEnabled()) Display[2510].SetFound(true);
             }
 
             RingNames[138] = "Covenant of Artorias";
